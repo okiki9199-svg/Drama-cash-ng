@@ -1,0 +1,85 @@
+{
+  "entities": {
+    "UserProfile": {
+      "path": "users/{userId}",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "balance": { "type": "number" },
+        "totalEarnings": { "type": "number" },
+        "pendingRewards": { "type": "number" },
+        "totalWithdrawals": { "type": "number" },
+        "isAdmin": { "type": "boolean" },
+        "createdAt": { "type": "google.firestore.v1.Value.timestampValue" }
+      }
+    },
+    "Drama": {
+      "path": "dramas/{dramaId}",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "seasonCount": { "type": "number" },
+        "createdAt": { "type": "google.firestore.v1.Value.timestampValue" }
+      }
+    },
+    "Episode": {
+      "path": "dramas/{dramaId}/episodes/{episodeId}",
+      "properties": {
+        "id": { "type": "string" },
+        "dramaId": { "type": "string" },
+        "seasonNumber": { "type": "number" },
+        "episodeNumber": { "type": "number" },
+        "title": { "type": "string" },
+        "durationSeconds": { "type": "number" },
+        "videoUrl": { "type": "string" },
+        "rewardAmount": { "type": "number" }
+      }
+    },
+    "WatchHistory": {
+      "path": "users/{userId}/watch_history/{historyId}",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "dramaId": { "type": "string" },
+        "episodeId": { "type": "string" },
+        "progressSeconds": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "rewardClaimed": { "type": "boolean" },
+        "updatedAt": { "type": "google.firestore.v1.Value.timestampValue" }
+      }
+    },
+    "Transaction": {
+      "path": "users/{userId}/transactions/{txId}",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "type": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string" },
+        "reference": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "google.firestore.v1.Value.timestampValue" }
+      }
+    },
+    "Withdrawal": {
+      "path": "users/{userId}/withdrawals/{withdrawalId}",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "amount": { "type": "number" },
+        "bankName": { "type": "string" },
+        "accountNumber": { "type": "string" },
+        "accountName": { "type": "string" },
+        "status": { "type": "string" },
+        "reference": { "type": "string" },
+        "createdAt": { "type": "google.firestore.v1.Value.timestampValue" }
+      }
+    }
+  }
+}

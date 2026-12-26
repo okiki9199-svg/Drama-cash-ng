@@ -1,0 +1,6 @@
+{
+  "name": "Drama Cash NG",
+  "description": "Watch Dramas. Earn Real Money. Withdraw Anytime.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

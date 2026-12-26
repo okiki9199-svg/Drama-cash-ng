@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isOwner(userId);
+      
+      match /watch_history/{historyId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      match /transactions/{txId} {
+        allow read, write: if isOwner(userId);
+      }
+      
+      match /withdrawals/{withdrawalId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    match /dramas/{dramaId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+      
+      match /episodes/{episodeId} {
+        allow read: if isAuthenticated();
+        allow write: if isAuthenticated();
+      }
+    }
+  }
+}
